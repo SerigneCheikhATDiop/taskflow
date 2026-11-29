@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router'
 import type { TaskStatus } from '../../api/types'
 import { createTask, deleteTask, updateTaskStatus } from '../../api/tasksApi'
 import type { NewTask } from '../../api/tasksApi'
@@ -10,7 +11,9 @@ import { TaskCard } from './TaskCard'
 import { TaskForm } from './TaskForm'
 import { TaskStats } from './TaskStats'
 
-const PROJECT_ID = 1
+interface BoardProps {
+  projectId: number
+}
 
 const columns: { status: TaskStatus; title: string }[] = [
   { status: 'TODO', title: 'À faire' },
@@ -18,9 +21,15 @@ const columns: { status: TaskStatus; title: string }[] = [
   { status: 'DONE', title: 'Terminé' },
 ]
 
-export function Board() {
-  const { tasks, loading, error, reload } = useTasks(PROJECT_ID)
-  const [search, setSearch] = useState('')
+function isTaskStatus(value: string | null): value is TaskStatus {
+  return value === 'TODO' || value === 'DOING' || value === 'DONE'
+}
+
+export function Board({ projectId }: BoardProps) {
+  const { tasks, loading, error, reload } = useTasks(projectId)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = searchParams.get('q') ?? ''
+  const statusParam = searchParams.get('status')
   const debouncedSearch = useDebounce(search, 300)
   const searchRef = useRef<HTMLInputElement>(null)
 
@@ -31,9 +40,22 @@ export function Board() {
   }, [])
 
   const query = debouncedSearch.trim().toLowerCase()
-  const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(query),
-  )
+  const filteredTasks = tasks.filter((task) => {
+    const matchesTitle = task.title.toLowerCase().includes(query)
+    const matchesStatus =
+      !isTaskStatus(statusParam) || task.status === statusParam
+    return matchesTitle && matchesStatus
+  })
+
+  function updateParam(key: string, value: string, replace: boolean) {
+    const next = new URLSearchParams(searchParams)
+    if (value === '') {
+      next.delete(key)
+    } else {
+      next.set(key, value)
+    }
+    setSearchParams(next, { replace })
+  }
 
   async function handleCreate(task: NewTask) {
     await createTask(task)
@@ -108,20 +130,38 @@ export function Board() {
 
   return (
     <>
-      <TaskForm projectId={PROJECT_ID} onCreate={handleCreate} />
-      <div className="mx-4 mt-4">
-        <label htmlFor="search" className="block text-sm font-medium">
-          Rechercher une tâche
-        </label>
-        <input
-          id="search"
-          ref={searchRef}
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Titre de la tâche…"
-          className="w-full rounded border bg-white px-2 py-1"
-        />
+      <TaskForm projectId={projectId} onCreate={handleCreate} />
+      <div className="mx-4 mt-4 flex flex-col gap-3 md:flex-row">
+        <div className="flex-1">
+          <label htmlFor="search" className="block text-sm font-medium">
+            Rechercher une tâche
+          </label>
+          <input
+            id="search"
+            ref={searchRef}
+            type="search"
+            value={search}
+            onChange={(e) => updateParam('q', e.target.value, true)}
+            placeholder="Titre de la tâche…"
+            className="w-full rounded border bg-white px-2 py-1"
+          />
+        </div>
+        <div>
+          <label htmlFor="status" className="block text-sm font-medium">
+            Statut
+          </label>
+          <select
+            id="status"
+            value={isTaskStatus(statusParam) ? statusParam : ''}
+            onChange={(e) => updateParam('status', e.target.value, false)}
+            className="rounded border bg-white px-2 py-1"
+          >
+            <option value="">Tous</option>
+            <option value="TODO">À faire</option>
+            <option value="DOING">En cours</option>
+            <option value="DONE">Terminé</option>
+          </select>
+        </div>
       </div>
       {content}
     </>

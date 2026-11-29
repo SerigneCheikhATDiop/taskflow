@@ -103,6 +103,17 @@
       "dueDate": "2026-12-01",
       "createdAt": "2026-11-22T22:39:05.683Z",
       "id": 11
+    },
+    {
+      "projectId": 1,
+      "title": "celia",
+      "description": "master",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "assigneeId": null,
+      "dueDate": "2026-11-30",
+      "createdAt": "2026-11-28T10:06:16.817Z",
+      "id": 12
     }
   ],
   "comments": []
