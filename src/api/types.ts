@@ -19,3 +19,19 @@ export interface Project {
   description: string
   ownerId: number
 }
+
+export interface User {
+  id: number
+  name: string
+  email: string
+}
+
+export interface TaskComment {
+  id: number
+  taskId: number
+  userId: number
+  body: string
+  createdAt: string
+}
+
+export type CommentWithUser = TaskComment & { user: User }

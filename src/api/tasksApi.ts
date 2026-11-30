@@ -27,3 +27,6 @@ export function updateTaskStatus(id: number, status: TaskStatus): Promise<Task> 
 export function deleteTask(id: number): Promise<void> {
   return http<void>(`/tasks/${id}`, { method: 'DELETE' })
 }
+export function getTask(id: number, signal?: AbortSignal): Promise<Task> {
+  return http<Task>(`/tasks/${id}`, { signal })
+}

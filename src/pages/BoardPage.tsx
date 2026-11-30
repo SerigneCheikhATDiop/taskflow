@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { Outlet, useParams } from 'react-router'
 import { Header } from '../components/Header'
 import { Board } from '../features/tasks/Board'
 import { NotFoundPage } from './NotFoundPage'
@@ -15,6 +15,7 @@ export function BoardPage() {
     <>
       <Header projectName={`Projet ${id}`} />
       <Board projectId={id} />
+      <Outlet />
     </>
   )
 }

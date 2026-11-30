@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Task, TaskStatus } from '../../api/types'
 import { PriorityBadge } from '../../components/PriorityBadge'
 
@@ -45,6 +46,12 @@ export function TaskCard({
           <option value="DOING">En cours</option>
           <option value="DONE">Terminé</option>
         </select>
+        <Link
+          to={`tasks/${task.id}`}
+          className="text-sm text-blue-600 underline"
+        >
+          Détails
+        </Link>
         <button
           onClick={handleDeleteClick}
           className="rounded bg-red-600 px-2 py-1 text-sm text-white"
