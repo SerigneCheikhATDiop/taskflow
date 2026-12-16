@@ -1,19 +1,22 @@
 {
   "users": [
     {
-      "id": 1,
+      "email": "awa@taskflow.test",
+      "password": "$2a$10$S9VmEMEMZ7bDzDnypEQyGOz9l9cSin35M15.u/5PtJXniOTO.4aMO",
       "name": "Awa Ndiaye",
-      "email": "awa@taskflow.test"
+      "id": 1
     },
     {
-      "id": 2,
+      "email": "moussa@taskflow.test",
+      "password": "$2a$10$H.7PUBsTm2g.nEDUiC8gR.gHYcl996irFWSScwu0ElBemyOkQ357m",
       "name": "Moussa Diop",
-      "email": "moussa@taskflow.test"
+      "id": 2
     },
     {
-      "id": 3,
+      "email": "fatou@taskflow.test",
+      "password": "$2a$10$ucDoTKmNEmjyjEeS33wAC.lAu0gd0VLAvFHxoGHqcBJkyORmZTzn6",
       "name": "Fatou Sall",
-      "email": "fatou@taskflow.test"
+      "id": 3
     }
   ],
   "projects": [
@@ -77,17 +80,6 @@
       "createdAt": "2026-10-14T09:00:00Z"
     },
     {
-      "id": 7,
-      "projectId": 1,
-      "title": "Définir les types",
-      "description": "Écrire api/types.ts.",
-      "status": "DOING",
-      "priority": "MEDIUM",
-      "assigneeId": 2,
-      "dueDate": "2026-10-18",
-      "createdAt": "2026-10-09T09:00:00Z"
-    },
-    {
       "id": 8,
       "projectId": 1,
       "title": "Premier commit Git",
@@ -141,6 +133,17 @@
       "dueDate": null,
       "createdAt": "2026-11-30T07:09:27.573Z",
       "id": 13
+    },
+    {
+      "projectId": 2,
+      "title": "ISI",
+      "description": "informatique",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "assigneeId": null,
+      "dueDate": "2026-12-17",
+      "createdAt": "2026-12-16T18:20:53.630Z",
+      "id": 14
     }
   ],
   "comments": [

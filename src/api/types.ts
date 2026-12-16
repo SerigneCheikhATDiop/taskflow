@@ -35,3 +35,8 @@ export interface TaskComment {
 }
 
 export type CommentWithUser = TaskComment & { user: User }
+
+export interface LoginResponse {
+  accessToken: string
+  user: User
+}

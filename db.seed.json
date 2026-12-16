@@ -1,0 +1,158 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Awa Ndiaye",
+      "email": "awa@taskflow.test"
+    },
+    {
+      "id": 2,
+      "name": "Moussa Diop",
+      "email": "moussa@taskflow.test"
+    },
+    {
+      "id": 3,
+      "name": "Fatou Sall",
+      "email": "fatou@taskflow.test"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Projet 1",
+      "description": "Premier projet",
+      "ownerId": 1
+    },
+    {
+      "id": 2,
+      "name": "Projet 2",
+      "description": "Deuxième projet",
+      "ownerId": 2
+    }
+  ],
+  "memberships": [],
+  "tasks": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "title": "Créer la maquette du board",
+      "description": "Dessiner les 3 colonnes du kanban.",
+      "status": "DONE",
+      "priority": "HIGH",
+      "assigneeId": 1,
+      "dueDate": "2026-10-25",
+      "createdAt": "2026-10-10T09:00:00Z"
+    },
+    {
+      "id": 2,
+      "projectId": 1,
+      "title": "Configurer Tailwind",
+      "description": "Installer Tailwind v4 avec Vite.",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "assigneeId": 2,
+      "dueDate": "2026-12-01",
+      "createdAt": "2026-10-11T09:00:00Z"
+    },
+    {
+      "id": 4,
+      "projectId": 1,
+      "title": "Créer le composant TaskCard",
+      "description": "Afficher le titre et la priorité.",
+      "status": "TODO",
+      "priority": "HIGH",
+      "assigneeId": 1,
+      "dueDate": "2026-11-01",
+      "createdAt": "2026-10-13T09:00:00Z"
+    },
+    {
+      "id": 5,
+      "projectId": 1,
+      "title": "Créer le composant Column",
+      "description": "Utiliser children pour les cartes.",
+      "status": "DOING",
+      "priority": "MEDIUM",
+      "assigneeId": 3,
+      "dueDate": "2026-11-20",
+      "createdAt": "2026-10-14T09:00:00Z"
+    },
+    {
+      "id": 8,
+      "projectId": 1,
+      "title": "Premier commit Git",
+      "description": "Pousser le projet sur un dépôt.",
+      "status": "DOING",
+      "priority": "LOW",
+      "assigneeId": null,
+      "dueDate": null,
+      "createdAt": "2026-10-09T10:00:00Z"
+    },
+    {
+      "projectId": 1,
+      "title": "Consultation",
+      "description": "consultation a faire",
+      "status": "TODO",
+      "priority": "HIGH",
+      "assigneeId": null,
+      "dueDate": "2026-11-25",
+      "createdAt": "2026-11-22T22:38:20.342Z",
+      "id": 10
+    },
+    {
+      "projectId": 1,
+      "title": "Examen",
+      "description": "revision a faire",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "assigneeId": null,
+      "dueDate": "2026-12-01",
+      "createdAt": "2026-11-22T22:39:05.683Z",
+      "id": 11
+    },
+    {
+      "projectId": 1,
+      "title": "celia",
+      "description": "master",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "assigneeId": null,
+      "dueDate": "2026-11-30",
+      "createdAt": "2026-11-28T10:06:16.817Z",
+      "id": 12
+    },
+    {
+      "projectId": 2,
+      "title": "cheikh",
+      "description": "DITI4",
+      "status": "DOING",
+      "priority": "MEDIUM",
+      "assigneeId": null,
+      "dueDate": null,
+      "createdAt": "2026-11-30T07:09:27.573Z",
+      "id": 13
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "taskId": 1,
+      "userId": 1,
+      "body": "On commence par le Header.",
+      "createdAt": "2026-11-20T09:00:00Z"
+    },
+    {
+      "id": 2,
+      "taskId": 1,
+      "userId": 2,
+      "body": "D'accord, je fais les cartes.",
+      "createdAt": "2026-11-21T10:30:00Z"
+    },
+    {
+      "id": 3,
+      "taskId": 4,
+      "userId": 3,
+      "body": "Pense au badge de priorité.",
+      "createdAt": "2026-11-22T14:00:00Z"
+    }
+  ]
+}

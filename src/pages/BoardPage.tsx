@@ -1,7 +1,10 @@
-import { Outlet, useParams } from 'react-router'
-import { Header } from '../components/Header'
-import { Board } from '../features/tasks/Board'
-import { NotFoundPage } from './NotFoundPage'
+import { Outlet, useParams } from "react-router";
+// Avant : "../../components/Header"  ->  Après : un seul "../"
+import { Header } from "../components/Header";
+// Avant : "../../features/tasks/Board"  ->  Après : un seul "../"
+import { Board } from "../features/tasks/Board";
+// NotFoundPage est dans le même dossier pages : "./" est correct
+import { NotFoundPage } from "./NotFoundPage";
 
 export function BoardPage() {
   const { projectId } = useParams()
