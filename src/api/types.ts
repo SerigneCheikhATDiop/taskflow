@@ -40,3 +40,13 @@ export interface LoginResponse {
   accessToken: string
   user: User
 }
+export type Role = 'OWNER' | 'MEMBER'
+
+export interface Membership {
+  id: number
+  projectId: number
+  userId: number
+  role: Role
+}
+
+export type MembershipWithProject = Membership & { project: Project }

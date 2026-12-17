@@ -55,7 +55,7 @@ export function LoginPage() {
   }
 
   return (
-    <main className="mx-auto mt-16 max-w-sm rounded-lg bg-white p-6 shadow">
+    <main className="mx-auto mt-16 max-w-sm rounded-lg bg-white dark:bg-gray-800 p-6 shadow">
       <h1 className="mb-4 text-2xl font-bold">Connexion</h1>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>

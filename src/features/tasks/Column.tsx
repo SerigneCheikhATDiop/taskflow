@@ -8,7 +8,7 @@ interface ColumnProps {
 
 export function Column({ title, count, children }: ColumnProps) {
   return (
-    <section className="rounded-lg bg-gray-100 p-3">
+    <section className="rounded-lg bg-gray-100 dark:bg-gray-700 p-3">
       <h2 className="mb-3 font-bold">
         {title} ({count})
       </h2>

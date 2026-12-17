@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
+import { useTheme } from '../features/theme/useTheme'
 import { useAuth } from '../features/auth/useAuth'
 
 function linkClass({ isActive }: { isActive: boolean }) {
@@ -7,6 +8,7 @@ function linkClass({ isActive }: { isActive: boolean }) {
 
 export function AppLayout() {
   const { user, logout } = useAuth()
+  const { theme, toggleTheme } = useTheme()
 
   return (
     <>
@@ -19,6 +21,9 @@ export function AppLayout() {
         </NavLink>
         <div className="ml-auto flex items-center gap-3">
           {user && <span className="text-sm">{user.name}</span>}
+          <button onClick={toggleTheme} className="rounded border px-2 py-1 text-sm">
+            {theme === 'dark' ? 'Thème clair' : 'Thème sombre'}
+          </button>
           <button
             onClick={logout}
             className="rounded bg-red-600 px-2 py-1 text-sm"

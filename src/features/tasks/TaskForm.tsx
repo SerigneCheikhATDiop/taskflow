@@ -62,7 +62,7 @@ export function TaskForm({ projectId, onCreate }: TaskFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="m-4 space-y-3 rounded-lg bg-white p-4 shadow">
+    <form onSubmit={handleSubmit} className="m-4 space-y-3 rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
       <h2 className="font-bold">Nouvelle tâche</h2>
 
       <div>

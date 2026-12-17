@@ -5,6 +5,7 @@ import { PriorityBadge } from '../../components/PriorityBadge'
 interface TaskCardProps {
   task: Task
   compact?: boolean
+  canDelete: boolean
   onChangeStatus: (id: number, status: TaskStatus) => void
   onDelete: (id: number) => void
 }
@@ -12,6 +13,7 @@ interface TaskCardProps {
 export function TaskCard({
   task,
   compact = false,
+  canDelete,
   onChangeStatus,
   onDelete,
 }: TaskCardProps) {
@@ -25,9 +27,9 @@ export function TaskCard({
   }
 
   return (
-    <article className="rounded-lg bg-white p-3 shadow">
+    <article className="rounded-lg bg-white dark:bg-gray-800 p-3 shadow">
       <h3 className="font-semibold">{task.title}</h3>
-      {!compact && <p className="text-sm text-gray-600">{task.description}</p>}
+      {!compact && <p className="text-sm text-gray-600 dark:text-gray-300">{task.description}</p>}
       <div className="mt-2 flex items-center gap-2">
         <PriorityBadge priority={task.priority} />
         {isLate && (
@@ -52,12 +54,14 @@ export function TaskCard({
         >
           Détails
         </Link>
-        <button
-          onClick={handleDeleteClick}
-          className="rounded bg-red-600 px-2 py-1 text-sm text-white"
-        >
-          Supprimer
-        </button>
+        {canDelete && (
+          <button
+            onClick={handleDeleteClick}
+            className="rounded bg-red-600 px-2 py-1 text-sm text-white"
+          >
+            Supprimer
+          </button>
+        )}
       </div>
     </article>
   )

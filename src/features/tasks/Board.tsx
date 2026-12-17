@@ -13,6 +13,7 @@ import { TaskStats } from './TaskStats'
 
 interface BoardProps {
   projectId: number
+  canDelete: boolean
 }
 
 const columns: { status: TaskStatus; title: string }[] = [
@@ -25,7 +26,7 @@ function isTaskStatus(value: string | null): value is TaskStatus {
   return value === 'TODO' || value === 'DOING' || value === 'DONE'
 }
 
-export function Board({ projectId }: BoardProps) {
+export function Board({ projectId, canDelete }: BoardProps) {
   const { tasks, loading, error, reload } = useTasks(projectId)
   const [searchParams, setSearchParams] = useSearchParams()
   const search = searchParams.get('q') ?? ''
@@ -115,6 +116,7 @@ export function Board({ projectId }: BoardProps) {
                     <TaskCard
                       key={task.id}
                       task={task}
+                      canDelete={canDelete}
                       onChangeStatus={handleChangeStatus}
                       onDelete={handleDelete}
                     />
@@ -143,7 +145,7 @@ export function Board({ projectId }: BoardProps) {
             value={search}
             onChange={(e) => updateParam('q', e.target.value, true)}
             placeholder="Titre de la tâche…"
-            className="w-full rounded border bg-white px-2 py-1"
+            className="w-full rounded border bg-white dark:bg-gray-800 px-2 py-1"
           />
         </div>
         <div>
@@ -154,7 +156,7 @@ export function Board({ projectId }: BoardProps) {
             id="status"
             value={isTaskStatus(statusParam) ? statusParam : ''}
             onChange={(e) => updateParam('status', e.target.value, false)}
-            className="rounded border bg-white px-2 py-1"
+            className="rounded border bg-white dark:bg-gray-800 px-2 py-1"
           >
             <option value="">Tous</option>
             <option value="TODO">À faire</option>

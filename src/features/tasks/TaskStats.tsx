@@ -16,19 +16,19 @@ export function TaskStats({ tasks }: TaskStatsProps) {
 
   return (
     <div className="mx-4 mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div className="rounded-lg bg-white p-3 shadow">
+      <div className="rounded-lg bg-white dark:bg-gray-800 p-3 shadow">
         <p className="text-sm text-gray-500">Total</p>
         <p className="text-2xl font-bold">{total}</p>
       </div>
-      <div className="rounded-lg bg-white p-3 shadow">
+      <div className="rounded-lg bg-white dark:bg-gray-800 p-3 shadow">
         <p className="text-sm text-gray-500">Terminées</p>
         <p className="text-2xl font-bold">{done}</p>
       </div>
-      <div className="rounded-lg bg-white p-3 shadow">
+      <div className="rounded-lg bg-white dark:bg-gray-800 p-3 shadow">
         <p className="text-sm text-gray-500">Avancement</p>
         <p className="text-2xl font-bold">{progress} %</p>
       </div>
-      <div className="rounded-lg bg-white p-3 shadow">
+      <div className="rounded-lg bg-white dark:bg-gray-800 p-3 shadow">
         <p className="text-sm text-gray-500">En retard</p>
         <p className="text-2xl font-bold text-red-600">{late}</p>
       </div>

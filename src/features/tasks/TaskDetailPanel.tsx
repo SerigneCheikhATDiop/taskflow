@@ -18,9 +18,9 @@ function TaskDetail({ id }: { id: number }) {
   }
 
   return (
-    <aside className="m-4 rounded-lg bg-white p-4 shadow">
+    <aside className="m-4 rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
       <h2 className="text-xl font-bold">{task.title}</h2>
-      <p className="mt-1 text-gray-600">{task.description}</p>
+      <p className="mt-1 text-gray-600 dark:text-gray-300">{task.description}</p>
       <div className="mt-2 flex items-center gap-3">
         <PriorityBadge priority={task.priority} />
         <span className="text-sm">
@@ -36,7 +36,7 @@ function TaskDetail({ id }: { id: number }) {
       ) : (
         <ul className="mt-2 space-y-2">
           {comments.map((comment) => (
-            <li key={comment.id} className="rounded bg-gray-100 p-2">
+            <li key={comment.id} className="rounded bg-gray-100 dark:bg-gray-700 p-2">
               <p className="text-sm font-medium">
                 {comment.user.name} ·{' '}
                 {new Date(comment.createdAt).toLocaleDateString('fr-FR')}

@@ -33,7 +33,38 @@
       "ownerId": 2
     }
   ],
-  "memberships": [],
+  "memberships": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "userId": 1,
+      "role": "OWNER"
+    },
+    {
+      "id": 2,
+      "projectId": 2,
+      "userId": 1,
+      "role": "MEMBER"
+    },
+    {
+      "id": 3,
+      "projectId": 1,
+      "userId": 2,
+      "role": "MEMBER"
+    },
+    {
+      "id": 4,
+      "projectId": 2,
+      "userId": 2,
+      "role": "OWNER"
+    },
+    {
+      "id": 5,
+      "projectId": 1,
+      "userId": 3,
+      "role": "MEMBER"
+    }
+  ],
   "tasks": [
     {
       "id": 1,
@@ -47,22 +78,11 @@
       "createdAt": "2026-10-10T09:00:00Z"
     },
     {
-      "id": 2,
-      "projectId": 1,
-      "title": "Configurer Tailwind",
-      "description": "Installer Tailwind v4 avec Vite.",
-      "status": "TODO",
-      "priority": "MEDIUM",
-      "assigneeId": 2,
-      "dueDate": "2026-12-01",
-      "createdAt": "2026-10-11T09:00:00Z"
-    },
-    {
       "id": 4,
       "projectId": 1,
       "title": "Créer le composant TaskCard",
       "description": "Afficher le titre et la priorité.",
-      "status": "TODO",
+      "status": "DOING",
       "priority": "HIGH",
       "assigneeId": 1,
       "dueDate": "2026-11-01",
